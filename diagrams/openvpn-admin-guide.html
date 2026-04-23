@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OpenVPN Admin Onboarding Master Diagram | Complete IT Guide</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f5 0%, #d9e1e8 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .guide-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .guide-header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #0b3b5f, #1b5a7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            letter-spacing: -0.5px;
+        }
+
+        .guide-header h1 i {
+            background: none;
+            color: #2c7da0;
+            margin-right: 10px;
+        }
+
+        .sub {
+            color: #2c5a74;
+            margin-top: 8px;
+            font-weight: 500;
+            border-bottom: 2px solid #ffb347;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        /* main grid: diagram + details */
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* diagram panel */
+        .diagram-card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: all 0.2s;
+        }
+
+        .diagram-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid #f39c12;
+            padding-left: 18px;
+        }
+
+        .svg-wrapper {
+            overflow-x: auto;
+            background: #fefcf7;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            font-family: 'Segoe UI', system-ui, monospace;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* details cards */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border-top: 5px solid;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            padding: 1rem 1.4rem;
+            background: #f8fafc;
+            border-bottom: 1px solid #e9edf2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .card-body {
+            padding: 1.2rem 1.4rem;
+            line-height: 1.5;
+            color: #1f3b4c;
+        }
+
+        .card-body ul, .card-body ol {
+            padding-left: 1.4rem;
+            margin: 0.75rem 0;
+        }
+
+        .card-body li {
+            margin: 8px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e4a76;
+            margin-right: 8px;
+        }
+
+        .secure-badge {
+            background: #e0f2e9;
+            color: #1f6e43;
+        }
+
+        .warning-badge {
+            background: #fff0e0;
+            color: #b45f06;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #ccc, transparent);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #2c5a6e;
+            background: #eef2f0;
+            padding: 1rem;
+            border-radius: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .card-header {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="guide-header">
+        <h1><i class="fas fa-shield-alt"></i> OpenVPN Admin Onboarding · A to Z</h1>
+        <div class="sub">Complete workflow: add users → secure password delivery → verify connections</div>
+        <p style="margin-top: 12px; max-width: 700px; margin-left: auto; margin-right: auto;">📌 For IT admins: from Access Server UI to employee connection — everything in one diagram + detailed steps.</p>
+    </div>
+
+    <div class="dashboard">
+        <!-- SVG DIAGRAM -->
+        <div class="diagram-card">
+            <div class="diagram-title">
+                <i class="fas fa-project-diagram" style="color:#2c7da0;"></i> 
+                <span>End-to-End Onboarding Pipeline (3 employees)</span>
+                <span class="badge" style="margin-left:auto;">Interactive visual guide</span>
+            </div>
+            <div class="svg-wrapper">
+                <svg viewBox="0 0 1100 560" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#1e6f5c"/>
+                            <stop offset="100%" stop-color="#289672"/>
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2c7da0"/>
+                            <stop offset="100%" stop-color="#4a9fc5"/>
+                        </linearGradient>
+                        <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#e67e22"/>
+                            <stop offset="100%" stop-color="#f39c12"/>
+                        </linearGradient>
+                        <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+                            <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.15"/>
+                        </filter>
+                    </defs>
+
+                    <rect width="1100" height="560" fill="#fefcf5" rx="20" ry="20"/>
+
+                    <!-- Phase 1: Admin UI -->
+                    <rect x="40" y="40" width="260" height="140" rx="18" fill="url(#grad1)" filter="url(#shadow)" opacity="0.95"/>
+                    <text x="170" y="75" text-anchor="middle" fill="white" font-weight="bold" font-size="15">🖥️ Admin Web UI</text>
+                    <text x="170" y="98" text-anchor="middle" fill="#f0f6ea" font-size="12">User Management →</text>
+                    <text x="170" y="118" text-anchor="middle" fill="#f0f6ea" font-size="12">User Permissions</text>
+                    <text x="170" y="142" text-anchor="middle" fill="#d4e6f1" font-size="11">➕ Add New User (john.doe)</text>
+                    <text x="170" y="160" text-anchor="middle" fill="#d4e6f1" font-size="11">➕ Add New User (jane.smith)</text>
+                    <text x="170" y="178" text-anchor="middle" fill="#d4e6f1" font-size="11">➕ Add New User (bob.johnson)</text>
+
+                    <path d="M 300 110 L 360 110" stroke="#2c7da0" stroke-width="3" marker-end="url(#arrowGreen)" fill="none"/>
+                    <defs><marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#289672"/></marker></defs>
+
+                    <!-- Phase 2: Set Password -->
+                    <rect x="370" y="40" width="260" height="140" rx="18" fill="url(#grad2)" filter="url(#shadow)" opacity="0.95"/>
+                    <text x="500" y="72" text-anchor="middle" fill="white" font-weight="bold" font-size="14">🔐 Set Secure Passwords</text>
+                    <text x="500" y="96" text-anchor="middle" fill="#eef4ff" font-size="11">⋮ (three dots) → "Set Password"</text>
+                    <text x="500" y="118" text-anchor="middle" fill="#eef4ff" font-size="11">john.doe: Jd@9#mK2$vP8&qL5</text>
+                    <text x="500" y="138" text-anchor="middle" fill="#eef4ff" font-size="11">jane.smith: JaneS@VPN2024!</text>
+                    <text x="500" y="158" text-anchor="middle" fill="#eef4ff" font-size="11">bob.johnson: BobJ@VPN2024!</text>
+
+                    <path d="M 630 110 L 690 110" stroke="#e67e22" stroke-width="3" marker-end="url(#arrowOrange)" fill="none"/>
+                    <defs><marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#e67e22"/></marker></defs>
+
+                    <!-- Phase 3: Secure delivery -->
+                    <rect x="700" y="40" width="310" height="140" rx="18" fill="url(#grad3)" filter="url(#shadow)" opacity="0.95"/>
+                    <text x="855" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">📨 Secure Password Delivery</text>
+                    <text x="855" y="94" text-anchor="middle" fill="#fff6e5" font-size="11">❌ NEVER plain email / sticky notes</text>
+                    <text x="855" y="116" text-anchor="middle" fill="#fff6e5" font-size="11">✅ RECOMMENDED: Self‑service enrollment</text>
+                    <text x="855" y="136" text-anchor="middle" fill="#fff6e5" font-size="11">  → sacli --user john.doe --create_prelogin_token</text>
+                    <text x="855" y="156" text-anchor="middle" fill="#fff6e5" font-size="11">✅ Alternative: password manager / encrypted ZIP + SMS</text>
+
+                    <!-- connection info -->
+                    <rect x="150" y="260" width="800" height="110" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+                    <text x="550" y="290" text-anchor="middle" font-weight="bold" fill="#1f4e6e" font-size="15">📡 Employee receives access → Connects to VPN</text>
+                    <text x="550" y="316" text-anchor="middle" fill="#2c5a74" font-size="13">🔹 User Portal: https://vpn.company.com:943/   🔹 Import .ovpn (if manual)</text>
+                    <text x="550" y="340" text-anchor="middle" fill="#2c5a74" font-size="12">OpenVPN Connect client → "Connect" → Secure tunnel established ✅</text>
+                    <text x="550" y="362" text-anchor="middle" fill="#5282a3" font-size="11">⭐ For Community Edition: provide inline .ovpn file (embedded certs & keys)</text>
+
+                    <!-- bottom verification -->
+                    <rect x="100" y="420" width="280" height="95" rx="20" fill="#ecf9f0" stroke="#2a9d8f" stroke-width="2"/>
+                    <text x="240" y="450" text-anchor="middle" font-weight="bold" fill="#1f6e43" font-size="14"><i class="fas fa-check-circle"></i> Verify Connections</text>
+                    <text x="240" y="474" text-anchor="middle" fill="#2c6e49" font-size="11">Admin UI → Status → Current Users</text>
+                    <text x="240" y="494" text-anchor="middle" fill="#2c6e49" font-size="11">Check john.doe, jane.smith, bob.johnson</text>
+
+                    <rect x="460" y="420" width="280" height="95" rx="20" fill="#fff8e7" stroke="#e9c46a" stroke-width="2"/>
+                    <text x="600" y="450" text-anchor="middle" font-weight="bold" fill="#b66d0d" font-size="14"><i class="fas fa-clipboard-list"></i> IT Documentation</text>
+                    <text x="600" y="474" text-anchor="middle" fill="#8b5a2b" font-size="11">Log usernames, static IPs (optional)</text>
+                    <text x="600" y="494" text-anchor="middle" fill="#8b5a2b" font-size="11">Record delivery method + date</text>
+
+                    <rect x="820" y="420" width="200" height="95" rx="20" fill="#fef2f0" stroke="#e76f51" stroke-width="2"/>
+                    <text x="920" y="450" text-anchor="middle" font-weight="bold" fill="#bc3900" font-size="14"><i class="fas fa-tools"></i> Troubleshoot</text>
+                    <text x="920" y="474" text-anchor="middle" fill="#9d4e2e" font-size="10">TLS error? check certs</text>
+                    <text x="920" y="492" text-anchor="middle" fill="#9d4e2e" font-size="10">No LAN access? IP forward/NAT</text>
+
+                    <path d="M 380 470 L 450 470" stroke="#1f6e43" stroke-width="2.5" marker-end="url(#arrowDark)" fill="none"/>
+                    <defs><marker id="arrowDark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#1f6e43"/></marker></defs>
+                    <path d="M 740 470 L 810 470" stroke="#e76f51" stroke-width="2.5" marker-end="url(#arrowRed)" fill="none"/>
+                    <defs><marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#e76f51"/></marker></defs>
+
+                    <text x="415" y="460" text-anchor="middle" fill="#2c6e49" font-size="9">handoff</text>
+                    <text x="775" y="460" text-anchor="middle" fill="#bc3900" font-size="9">if issue</text>
+                </svg>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+                <span><i class="fas fa-circle" style="color:#1e6f5c;"></i> Admin UI</span>
+                <span><i class="fas fa-circle" style="color:#2c7da0;"></i> Set Password</span>
+                <span><i class="fas fa-circle" style="color:#e67e22;"></i> Secure Delivery</span>
+                <span><i class="fas fa-check-circle" style="color:#2a9d8f;"></i> Verification</span>
+            </div>
+        </div>
+
+        <!-- DETAILED CARDS -->
+        <div class="details-grid">
+            <div class="info-card" style="border-top-color: #1e6f5c;">
+                <div class="card-header">
+                    <i class="fas fa-user-plus" style="color:#1e6f5c; font-size: 1.5rem;"></i> 
+                    1. Add New Users (Access Server)
+                </div>
+                <div class="card-body">
+                    <p><span class="badge">WEB UI</span> <strong>Admin → User Management → User Permissions</strong></p>
+                    <ul>
+                        <li>Click <strong>+ Add New User</strong></li>
+                        <li>Enter usernames: <code>john.doe</code>, <code>jane.smith</code>, <code>bob.johnson</code></li>
+                        <li>Click <strong>Save</strong> (do not set admin unless needed)</li>
+                    </ul>
+                    <p><span class="badge">CLI alternative</span> <code>adduser username &amp;&amp; sacli --user username --key "type" --value "user_connect" UserPropPut</code></p>
+                    <p><span class="badge secure-badge">💡 static IP</span> optional: Configuration → VPN Settings → Static IP pool then assign per user.</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-top-color: #2c7da0;">
+                <div class="card-header">
+                    <i class="fas fa-key" style="color:#2c7da0; font-size: 1.5rem;"></i>
+                    2. Set Strong Passwords
+                </div>
+                <div class="card-body">
+                    <p>After adding users, locate each row → click the <strong>three dots (⋮)</strong> → <strong>"Set Password"</strong>.</p>
+                    <ul>
+                        <li>Password for <code>john.doe</code>: <code>Jd@9#mK2$vP8&qL5</code></li>
+                        <li>Password for <code>jane.smith</code>: <code>JaneS@VPN2024!</code></li>
+                        <li>Password for <code>bob.johnson</code>: <code>BobJ@VPN2024!</code></li>
+                    </ul>
+                    <p><i class="fas fa-exclamation-triangle" style="color:#e67e22;"></i> <strong>Important:</strong> Use complex passwords (12+ chars, upper, lower, digit, special).</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-top-color: #e67e22;">
+                <div class="card-header">
+                    <i class="fas fa-envelope" style="color:#e67e22; font-size: 1.5rem;"></i>
+                    3. 🔒 Deliver Password Securely
+                </div>
+                <div class="card-body">
+                    <p><span class="badge warning-badge">🚫 NEVER</span> plain email, SMS, sticky notes, or Slack plaintext.</p>
+                    <p><span class="badge secure-badge">⭐ BEST</span> <strong>Self‑Service Enrollment (no password delivery)</strong></p>
+                    <ol>
+                        <li>Run on server: <code>sacli --user john.doe --create_prelogin_token</code></li>
+                        <li>Send the generated token URL to employee via email.</li>
+                        <li>Employee sets own password on first login.</li>
+                    </ol>
+                    <p><span class="badge">Alternative #1</span> Company password manager (1Password/Bitwarden)</p>
+                    <p><span class="badge">Alternative #2</span> Encrypted ZIP (AES-256) + password via separate channel</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-top-color: #4a9fc5;">
+                <div class="card-header">
+                    <i class="fas fa-wifi" style="color:#4a9fc5; font-size: 1.5rem;"></i>
+                    4. Employee Connection Guide
+                </div>
+                <div class="card-body">
+                    <p><strong>Portal method (Access Server):</strong></p>
+                    <ul>
+                        <li>Employee opens <code>https://vpn-server-ip:943/</code></li>
+                        <li>Logs in with username + password (or uses token)</li>
+                        <li>Downloads OpenVPN Connect → auto‑imports → "Connect"</li>
+                    </ul>
+                    <p><strong>Community Edition (inline .ovpn):</strong></p>
+                    <ul>
+                        <li>Admin provides <code>username.ovpn</code> with embedded certs.</li>
+                        <li>Import file into OpenVPN GUI → connect.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-top-color: #2a9d8f;">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-check" style="color:#2a9d8f; font-size: 1.5rem;"></i>
+                    5. Verify & IT Logging
+                </div>
+                <div class="card-body">
+                    <p><strong>Admin verification:</strong> <code>Status → Current Users</code> shows active VPN sessions.</p>
+                    <ul>
+                        <li>Check that users appear with real IP and VPN IP.</li>
+                        <li>Perform internal resource test.</li>
+                    </ul>
+                    <p><strong>Documentation record:</strong> Log usernames, static IPs, delivery method, date.</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-top-color: #e76f51;">
+                <div class="card-header">
+                    <i class="fas fa-bug" style="color:#e76f51; font-size: 1.5rem;"></i>
+                    6. Troubleshooting Quickfix
+                </div>
+                <div class="card-body">
+                    <p><strong>❌ "Authentication failed"</strong> → reset password via Admin UI.</p>
+                    <p><strong>❌ No LAN access</strong> → check IP forwarding and iptables MASQUERADE.</p>
+                    <p><strong>❌ TLS handshake error</strong> → mismatched certificates.</p>
+                    <p><strong>❌ Windows cannot add route</strong> → "Run as Administrator".</p>
+                    <hr>
+                    <p><i class="fas fa-terminal"></i> <strong>Pro tip:</strong> Monitor logs: <code>journalctl -u openvpn-server@server -f</code></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- automation script -->
+        <div class="diagram-card" style="background:#fef8e7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <div>
+                    <i class="fas fa-code" style="font-size: 1.8rem; color:#c4450c;"></i>
+                    <strong style="margin-left: 8px;">⚙️ Automation script (future onboarding)</strong>
+                </div>
+                <span class="badge">CLI for Access Server</span>
+            </div>
+            <pre style="background:#1e2a36; color:#eef4ff; padding: 1rem; border-radius: 1rem; overflow-x: auto; margin-top: 12px; font-size: 0.8rem;">
+#!/bin/bash
+# add-vpn-user.sh - create user, generate enrollment token
+USERNAME=$1
+adduser --disabled-password --gecos "" $USERNAME
+sacli --user $USERNAME --key "type" --value "user_connect" UserPropPut
+TOKEN=$(sacli --user $USERNAME --create_prelogin_token)
+echo "User: $USERNAME | Enrollment URL: $TOKEN"
+            </pre>
+            <p class="footer-note" style="margin-top: 12px;">✅ After running, send the token link to employee — no plain password ever transmitted.</p>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-graduation-cap"></i> Complete OpenVPN IT Admin Roadmap | Based on Access Server (commercial) + Community Edition notes | Secure by design.
+        </div>
+    </div>
+</div>
+</body>
+</html>

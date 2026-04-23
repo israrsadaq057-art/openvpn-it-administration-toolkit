@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenVPN Token Generation Guide | CLI + Web UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c10;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Fira Code', monospace;
+            padding: 2rem;
+            color: #eef4ff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2a3a44;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #3bc9db, #845ec2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #8aaec0;
+            font-size: 1rem;
+        }
+
+        /* Two column layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: #0f1219;
+            border-radius: 1rem;
+            border: 1px solid #2a3a44;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+            background: #151b24;
+            border-bottom: 1px solid #2a3a44;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .card-header i {
+            margin-right: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* CLI specific header */
+        .cli-header {
+            border-left: 4px solid #3bc9db;
+        }
+
+        .webui-header {
+            border-left: 4px solid #b77cff;
+        }
+
+        /* Command blocks */
+        .command-block {
+            background: #03060c;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px solid #2b4b5a;
+            overflow-x: auto;
+        }
+
+        .command-block pre {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #5ee0fa;
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .command-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5ee0fa;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Step list */
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3bc9db;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: #1e2a36;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .badge-cli {
+            background: #0e2a2f;
+            color: #5ee0fa;
+        }
+
+        .badge-web {
+            background: #2a1e36;
+            color: #d99eff;
+        }
+
+        .badge-warning {
+            background: #3d2a1a;
+            color: #f4a261;
+        }
+
+        /* Table */
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .param-table td {
+            padding: 0.6rem;
+            border-bottom: 1px solid #2a3a44;
+        }
+
+        .param-table td:first-child {
+            font-family: monospace;
+            color: #5ee0fa;
+            width: 40%;
+        }
+
+        /* Divider */
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #2a4a5a, transparent);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #0b1015;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            color: #7e9eb5;
+            border: 1px solid #253544;
+        }
+
+        /* Automation section */
+        .automation-card {
+            background: #0b1015;
+            border-radius: 1rem;
+            border: 1px solid #3a4a55;
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+        }
+
+        @media (max-width: 800px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-key"></i> OpenVPN Token Generation</h1>
+        <p>Self-enrollment tokens · No password delivery · Full automation</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem;">🔐 Employee creates their own password — you never see or transmit it</p>
+    </div>
+
+    <!-- TWO COLUMN LAYOUT: CLI vs Web UI -->
+    <div class="two-columns">
+        <!-- LEFT: CLI METHOD -->
+        <div class="card">
+            <div class="card-header cli-header">
+                <i class="fas fa-terminal"></i> CLI METHOD — sacli
+                <span style="float: right; font-size: 0.7rem; font-weight: normal;">⚡ Full control · Automation ready</span>
+            </div>
+            <div class="card-body">
+                <p><span class="badge badge-cli">STEP 1</span> SSH into your OpenVPN server</p>
+                <div class="command-block">
+                    <pre>ssh admin@your-server-ip</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 2</span> Become root (if needed)</p>
+                <div class="command-block">
+                    <pre>sudo su -</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 3</span> Create system user</p>
+                <div class="command-block">
+                    <pre>adduser john.doe</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 4</span> Register user in OpenVPN Access Server</p>
+                <div class="command-block">
+                    <pre>sacli --user john.doe --key "type" --value "user_connect" UserPropPut</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 5</span> Generate enrollment token (24 hours, 1 use)</p>
+                <div class="command-block">
+                    <pre>sacli --user john.doe AddProfileToken</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 6</span> Generate with custom expiry (48 hours)</p>
+                <div class="command-block">
+                    <pre>sacli --user john.doe --token_expire="2880" AddProfileToken</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 7</span> Generate with usage limit (2 times)</p>
+                <div class="command-block">
+                    <pre>sacli --user john.doe --token_usage_count="2" AddProfileToken</pre>
+                </div>
+
+                <p><span class="badge badge-cli">STEP 8</span> Generate with BOTH options (recommended)</p>
+                <div class="command-block">
+                    <pre>sacli --user john.doe --token_expire="2880" --token_usage_count="2" AddProfileToken</pre>
+                </div>
+
+                <hr>
+
+                <p><span class="badge badge-cli">🔍 MANAGEMENT COMMANDS</span></p>
+                <div class="command-block">
+                    <pre># List all active tokens
+sacli ListProfileTokens
+
+# Delete a specific token
+sacli --id TOKEN_ID DeleteProfileToken
+
+# Delete all tokens for a user
+sacli --user john.doe DeleteProfileToken
+
+# Disconnect a user
+sacli --user john.doe --kill "Maintenance" DisconnectUser
+
+# Block a user permanently
+sacli --user john.doe --key "prop_deny" --value "true" UserPropPut</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: WEB UI METHOD -->
+        <div class="card">
+            <div class="card-header webui-header">
+                <i class="fas fa-globe"></i> Web Admin UI METHOD
+                <span style="float: right; font-size: 0.7rem; font-weight: normal;">🎯 Point & click · Audit friendly</span>
+            </div>
+            <div class="card-body">
+                <ul class="step-list">
+                    <li><strong>Step 1:</strong> Open browser and go to <code>https://your-server-ip:943/admin</code></li>
+                    <li><strong>Step 2:</strong> Log in with your admin credentials</li>
+                    <li><strong>Step 3:</strong> Click <strong>User Management</strong> → <strong>User Permissions</strong></li>
+                    <li><strong>Step 4:</strong> Click <strong>+ Add New User</strong> (or click existing user)</li>
+                    <li><strong>Step 5:</strong> Enter username (e.g., <code>john.doe</code>) — <strong>DO NOT set a password</strong></li>
+                    <li><strong>Step 6:</strong> Click <strong>Save</strong></li>
+                    <li><strong>Step 7:</strong> Click on the username → <strong>Connection Profiles</strong> tab</li>
+                    <li><strong>Step 8:</strong> Click <strong>New Token URL</strong> button</li>
+                    <li><strong>Step 9:</strong> Set <strong>expiration time</strong> and <strong>max usage count</strong></li>
+                    <li><strong>Step 10:</strong> Click <strong>Generate Token Download URL</strong></li>
+                    <li><strong>Step 11:</strong> Copy the token URL and send to employee</li>
+                </ul>
+
+                <hr>
+
+                <p><span class="badge badge-web">📸 WHAT THE USER EXPERIENCES</span></p>
+                <div class="command-block" style="background: #0f1620;">
+                    <pre style="color: #d4d4d4;">1. User clicks the token link
+2. OpenVPN Connect opens automatically
+3. Prompt appears: "Create a new password"
+4. User creates their own secure password
+5. Profile auto-imports
+6. Click "Connect" → VPN established ✅</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOKEN PARAMETERS REFERENCE -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-header">
+            <i class="fas fa-sliders-h"></i> Token Parameters Reference
+        </div>
+        <div class="card-body">
+            <table class="param-table">
+                <tr><td>--token_expire="60"</td><td>1 hour</td></tr>
+                <tr><td>--token_expire="480"</td><td>8 hours (one workday)</td></tr>
+                <tr><td>--token_expire="1440"</td><td>24 hours (default)</td></tr>
+                <tr><td>--token_expire="2880"</td><td>48 hours (recommended for new hires)</td></tr>
+                <tr><td>--token_expire="10080"</td><td>7 days</td></tr>
+                <tr><td>--token_usage_count="1"</td><td>Single use (most secure)</td></tr>
+                <tr><td>--token_usage_count="2"</td><td>Two uses (laptop + phone)</td></tr>
+                <tr><td>--token_usage_count="5"</td><td>Multiple uses (testing only)</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- AUTOMATION SECTION -->
+    <div class="automation-card">
+        <h3 style="margin-bottom: 1rem;"><i class="fas fa-robot"></i> Automation Script — Bulk Onboarding</h3>
+        <p>Save this as <code>bulk-onboard.sh</code> on your OpenVPN server:</p>
+        <div class="command-block" style="margin-top: 0.5rem;">
+            <pre>#!/bin/bash
+# Bulk onboard multiple users
+# Usage: ./bulk-onboard.sh
+
+USERS=("john.doe" "jane.smith" "bob.johnson")
+EXPIRY="2880"  # 48 hours
+USAGE_COUNT="1"
+
+for USER in "${USERS[@]}"; do
+    echo "Processing $USER..."
+    
+    # Create system user
+    adduser --disabled-password --gecos "" $USER
+    
+    # Register in OpenVPN
+    sacli --user $USER --key "type" --value "user_connect" UserPropPut
+    
+    # Generate token and capture URL
+    TOKEN=$(sacli --user $USER --token_expire="$EXPIRY" --token_usage_count="$USAGE_COUNT" AddProfileToken 2>&1 | grep -oP 'openvpn://[^\s]+')
+    
+    echo "✅ $USER: $TOKEN"
+    echo "---"
+done</pre>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.85rem; color: #8aaec0;"><i class="fas fa-info-circle"></i> Run with: <code>chmod +x bulk-onboard.sh && ./bulk-onboard.sh</code></p>
+    </div>
+
+    <!-- SCHEDULED AUTOMATION -->
+    <div class="automation-card" style="margin-top: 1rem;">
+        <h3 style="margin-bottom: 1rem;"><i class="fas fa-clock"></i> Scheduled Automation (Cron)</h3>
+        <p>Automatically revoke expired contractor access daily at 2 AM:</p>
+        <div class="command-block">
+            <pre># Edit crontab: crontab -e
+# Add this line:
+0 2 * * * /usr/local/openvpn_as/scripts/sacli --user contractor_name --kill "Auto-expiry" DisconnectUser</pre>
+        </div>
+    </div>
+
+    <!-- TROUBLESHOOTING -->
+    <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header">
+            <i class="fas fa-bug"></i> Troubleshooting Quick Guide
+        </div>
+        <div class="card-body">
+            <table class="param-table">
+                <tr><td>Token doesn't work</td><td>Check expiry: <code>sacli ListProfileTokens</code></td></tr>
+                <tr><td>"Authentication failed"</td><td>User may have used max attempts → generate new token</td></tr>
+                <tr><td>User not found</td><td>Verify: <code>sacli --user john.doe UserPropGet</code></td></tr>
+                <tr><td>Token URL expired</td><td>Generate new token with longer expiry: <code>--token_expire="2880"</code></td></tr>
+                <tr><td>Can't connect after token</td><td>Check server IP forwarding: <code>sysctl net.ipv4.ip_forward</code></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <i class="fas fa-shield-alt"></i> OpenVPN Access Server — Self-Enrollment Tokens<br>
+        Never send passwords in plain text. Use tokens. Employee creates their own password.
+    </div>
+</div>
+</body>
+</html>
