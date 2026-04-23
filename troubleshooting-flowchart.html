@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenVPN Troubleshooting Flowchart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0c10;
+            font-family: 'Segoe UI', monospace;
+            padding: 2rem;
+            color: #eef4ff;
+        }
+        .container { max-width: 1300px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 0.5rem; color: #3bc9db; }
+        .subtitle { text-align: center; margin-bottom: 2rem; color: #8aaec0; }
+        .flowchart {
+            background: #0d1117;
+            border-radius: 20px;
+            padding: 2rem;
+            overflow-x: auto;
+            border: 1px solid #30363d;
+        }
+        svg { width: 100%; height: auto; display: block; }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .legend-item { display: flex; align-items: center; gap: 0.5rem; }
+        .box-start { width: 20px; height: 20px; background: #f97316; border-radius: 4px; }
+        .box-decision { width: 20px; height: 20px; background: #3a6ea5; border-radius: 4px; }
+        .box-fix { width: 20px; height: 20px; background: #2da44e; border-radius: 4px; }
+        .box-error { width: 20px; height: 20px; background: #d73a49; border-radius: 4px; }
+        @media (max-width: 700px) { body { padding: 1rem; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔍 OpenVPN Troubleshooting Flowchart</h1>
+    <div class="subtitle">Follow this decision tree to resolve VPN connection issues</div>
+    
+    <div class="flowchart">
+        <svg viewBox="0 0 900 1200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="startGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#ea580c"/>
+                </linearGradient>
+                <linearGradient id="fixGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2da44e"/><stop offset="100%" stop-color="#1a7f37"/>
+                </linearGradient>
+                <filter id="shadow"><feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/></filter>
+            </defs>
+            
+            <!-- START -->
+            <rect x="300" y="20" width="300" height="50" rx="25" fill="url(#startGrad)" filter="url(#shadow)"/>
+            <text x="450" y="50" fill="white" font-weight="bold" font-size="14" text-anchor="middle">🚨 USER REPORTS: "VPN NOT WORKING"</text>
+            
+            <!-- Arrow -->
+            <line x1="450" y1="70" x2="450" y2="110" stroke="#f97316" stroke-width="2" marker-end="url(#arrowOrange)"/>
+            <defs><marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#f97316"/></marker></defs>
+            
+            <!-- Question 1 -->
+            <rect x="250" y="115" width="400" height="50" rx="10" fill="#1e3a5f" stroke="#3a6ea5" stroke-width="2"/>
+            <text x="450" y="135" fill="white" font-weight="bold" font-size="13" text-anchor="middle">❓ What error message do you see?</text>
+            <text x="450" y="153" fill="#8aaec0" font-size="11" text-anchor="middle">Connection Timeout / Authentication Failed / TLS Error / No Internet</text>
+            
+            <line x1="450" y1="165" x2="450" y2="200" stroke="#3a6ea5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+            <defs><marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#3a6ea5"/></marker></defs>
+            
+            <!-- BRANCH: Timeout -->
+            <rect x="50" y="210" width="250" height="45" rx="10" fill="#1a3a3a" stroke="#d73a49" stroke-width="2"/>
+            <text x="175" y="228" fill="#ff7b72" font-weight="bold" font-size="12" text-anchor="middle">⏱ CONNECTION TIMEOUT</text>
+            <text x="175" y="244" fill="#8aaec0" font-size="10" text-anchor="middle">ISP / Firewall / Router</text>
+            
+            <line x1="175" y1="255" x2="175" y2="290" stroke="#d73a49" stroke-width="2" marker-end="url(#arrowRed)"/>
+            <defs><marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#d73a49"/></marker></defs>
+            
+            <rect x="25" y="295" width="300" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="175" y="310" fill="#79c0ff" font-size="11" text-anchor="middle">1️⃣ Run OpenVPN as Administrator</text>
+            <text x="175" y="325" fill="#8aaec0" font-size="10" text-anchor="middle">→ 35% success rate</text>
+            
+            <line x1="175" y1="335" x2="175" y2="365" stroke="#2da44e" stroke-width="1.5" stroke-dasharray="3 3"/>
+            
+            <rect x="25" y="370" width="300" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="175" y="385" fill="#79c0ff" font-size="11" text-anchor="middle">2️⃣ Change Network to Private</text>
+            <text x="175" y="400" fill="#8aaec0" font-size="10" text-anchor="middle">→ 20% success rate</text>
+            
+            <line x1="175" y1="410" x2="175" y2="440" stroke="#2da44e" stroke-width="1.5" stroke-dasharray="3 3"/>
+            
+            <rect x="25" y="445" width="300" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="175" y="460" fill="#79c0ff" font-size="11" text-anchor="middle">3️⃣ Enable Router VPN Passthrough</text>
+            <text x="175" y="475" fill="#8aaec0" font-size="10" text-anchor="middle">→ 10% success rate</text>
+            
+            <!-- BRANCH: Auth Failed -->
+            <rect x="325" y="210" width="250" height="45" rx="10" fill="#3a1a2a" stroke="#d73a49" stroke-width="2"/>
+            <text x="450" y="228" fill="#ff7b72" font-weight="bold" font-size="12" text-anchor="middle">🔐 AUTHENTICATION FAILED</text>
+            <text x="450" y="244" fill="#8aaec0" font-size="10" text-anchor="middle">Wrong password / Locked account</text>
+            
+            <line x1="450" y1="255" x2="450" y2="290" stroke="#d73a49" stroke-width="2" marker-end="url(#arrowRed)"/>
+            
+            <rect x="325" y="295" width="300" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="475" y="310" fill="#79c0ff" font-size="11" text-anchor="middle">1️⃣ Check Caps Lock / Try again</text>
+            <text x="475" y="325" fill="#8aaec0" font-size="10" text-anchor="middle">Simple but common!</text>
+            
+            <line x1="475" y1="335" x2="475" y2="365" stroke="#2da44e" stroke-width="1.5" stroke-dasharray="3 3"/>
+            
+            <rect x="325" y="370" width="300" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="475" y="385" fill="#79c0ff" font-size="11" text-anchor="middle">2️⃣ Generate new enrollment token</text>
+            <text x="475" y="400" fill="#8aaec0" font-size="10" text-anchor="middle">sacli --user john.doe AddProfileToken</text>
+            
+            <!-- BRANCH: TLS Error -->
+            <rect x="600" y="210" width="250" height="45" rx="10" fill="#1a2a3a" stroke="#d73a49" stroke-width="2"/>
+            <text x="725" y="228" fill="#ff7b72" font-weight="bold" font-size="12" text-anchor="middle">🔒 TLS HANDSHAKE FAILED</text>
+            <text x="725" y="244" fill="#8aaec0" font-size="10" text-anchor="middle">Certificate / Time issue</text>
+            
+            <line x1="725" y1="255" x2="725" y2="290" stroke="#d73a49" stroke-width="2" marker-end="url(#arrowRed)"/>
+            
+            <rect x="600" y="295" width="280" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="740" y="310" fill="#79c0ff" font-size="11" text-anchor="middle">1️⃣ Check system date/time</text>
+            <text x="740" y="325" fill="#8aaec0" font-size="10" text-anchor="middle">Incorrect time breaks TLS</text>
+            
+            <line x1="740" y1="335" x2="740" y2="365" stroke="#2da44e" stroke-width="1.5" stroke-dasharray="3 3"/>
+            
+            <rect x="600" y="370" width="280" height="40" rx="8" fill="#0d1117" stroke="#2da44e" stroke-width="1.5"/>
+            <text x="740" y="385" fill="#79c0ff" font-size="11" text-anchor="middle">2️⃣ Regenerate certificate</text>
+            <text x="740" y="400" fill="#8aaec0" font-size="10" text-anchor="middle">./easyrsa build-client-full john.doe</text>
+            
+            <!-- Bottom: RESOLVED -->
+            <rect x="300" y="520" width="300" height="50" rx="25" fill="url(#fixGrad)" filter="url(#shadow)"/>
+            <text x="450" y="550" fill="white" font-weight="bold" font-size="14" text-anchor="middle">✅ VPN CONNECTION RESTORED</text>
+            
+            <!-- Connecting lines to resolved -->
+            <line x1="175" y1="485" x2="175" y2="545" stroke="#2da44e" stroke-width="1.5"/>
+            <line x1="175" y1="545" x2="300" y2="545" stroke="#2da44e" stroke-width="1.5"/>
+            <line x1="475" y1="410" x2="475" y2="545" stroke="#2da44e" stroke-width="1.5"/>
+            <line x1="475" y1="545" x2="300" y2="545" stroke="#2da44e" stroke-width="1.5"/>
+            <line x1="740" y1="410" x2="740" y2="545" stroke="#2da44e" stroke-width="1.5"/>
+            <line x1="740" y1="545" x2="600" y2="545" stroke="#2da44e" stroke-width="1.5"/>
+        </svg>
+    </div>
+    
+    <div class="legend">
+        <div class="legend-item"><div class="box-start"></div><span>Start / Error</span></div>
+        <div class="legend-item"><div class="box-decision"></div><span>Decision Point</span></div>
+        <div class="legend-item"><div class="box-fix"></div><span>Fix / Solution</span></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Generation Flow - CLI vs WebUI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0c10;
+            font-family: 'Segoe UI', monospace;
+            padding: 2rem;
+            color: #eef4ff;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 0.5rem; color: #3bc9db; }
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .method-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        .method-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid;
+        }
+        .cli-title { border-bottom-color: #3bc9db; color: #3bc9db; }
+        .webui-title { border-bottom-color: #b77cff; color: #b77cff; }
+        pre {
+            background: #03060c;
+            padding: 1rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.75rem;
+            margin: 1rem 0;
+        }
+        .step { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid #3a6ea5; }
+        .token-output {
+            background: #1a3a2a;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            word-break: break-all;
+        }
+        @media (max-width: 800px) { .two-columns { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔑 Self-Enrollment Token Generation</h1>
+    <p style="text-align: center; margin-bottom: 1rem;">Zero password delivery - employee creates own password</p>
+    
+    <div class="two-columns">
+        <!-- CLI METHOD -->
+        <div class="method-card">
+            <div class="method-title cli-title"><i class="fas fa-terminal"></i> CLI METHOD (sacli)</div>
+            <div class="step"><strong>Step 1:</strong> SSH to server</div>
+            <pre>ssh admin@vpn.company.com
+sudo su -</pre>
+            
+            <div class="step"><strong>Step 2:</strong> Create user</div>
+            <pre>adduser john.doe
+sacli --user john.doe --key "type" --value "user_connect" UserPropPut</pre>
+            
+            <div class="step"><strong>Step 3:</strong> Generate token</div>
+            <pre>sacli --user john.doe AddProfileToken</pre>
+            
+            <div class="step"><strong>Step 4:</strong> Custom token (48h, 2 uses)</div>
+            <pre>sacli --user john.doe --token_expire="2880" --token_usage_count="2" AddProfileToken</pre>
+            
+            <div class="step"><strong>Output:</strong></div>
+            <div class="token-output">openvpn://import-profile/https://vpn.company.com/rest/GetProfileViaToken?token=9f8a7e6d5c4b3a2b</div>
+        </div>
+        
+        <!-- WEB UI METHOD -->
+        <div class="method-card">
+            <div class="method-title webui-title"><i class="fas fa-globe"></i> Web Admin UI</div>
+            <div class="step"><strong>Step 1:</strong> Access Admin UI</div>
+            <pre>https://vpn.company.com:943/admin</pre>
+            
+            <div class="step"><strong>Step 2:</strong> Navigate to User Management</div>
+            <pre>User Management → User Permissions</pre>
+            
+            <div class="step"><strong>Step 3:</strong> Add New User</div>
+            <pre>Click "+ Add New User" → Enter username → Save</pre>
+            
+            <div class="step"><strong>Step 4:</strong> Generate Token</div>
+            <pre>Click username → Connection Profiles → New Token URL
+Set expiry (48h) → Set max uses (2) → Generate</pre>
+            
+            <div class="step"><strong>Result:</strong> Copy one-click URL and send to employee</div>
+        </div>
+    </div>
+    
+    <div style="background: #1a2a3a; padding: 1rem; border-radius: 12px; margin-top: 2rem; text-align: center;">
+        <strong>✅ Employee Experience:</strong> Click token → Create own password → Profile auto-imports → Connect
+    </div>
+</div>
+</body>
+</html>

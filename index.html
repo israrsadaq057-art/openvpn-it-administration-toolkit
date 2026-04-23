@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenVPN Master IT Project | Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0c10;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 2rem;
+            color: #eef4ff;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2a3a44;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #3bc9db, #845ec2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #0f1219;
+            border: 1px solid #2a3a44;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #3bc9db; }
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .doc-card {
+            background: #0f1219;
+            border: 1px solid #2a3a44;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .doc-card:hover { transform: translateY(-4px); border-color: #3bc9db; }
+        .doc-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .badge {
+            display: inline-block;
+            background: #1e2a36;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+        pre {
+            background: #03060c;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #0b1015;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-shield-alt"></i> OpenVPN Master IT Project</h1>
+        <p>Complete Administration Guide · Real-World Solutions · Production Ready</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">6</div><div>Documentation Files</div></div>
+        <div class="stat-card"><div class="stat-number">5</div><div>Automation Scripts</div></div>
+        <div class="stat-card"><div class="stat-number">7</div><div>Firewall Layers</div></div>
+        <div class="stat-card"><div class="stat-number">35%</div><div>Top Issue Resolution</div></div>
+    </div>
+
+    <h2><i class="fas fa-book"></i> Documentation Library</h2>
+    <div class="docs-grid">
+        <div class="doc-card"><div class="doc-icon"><i class="fas fa-user-plus"></i></div><h3>01. User Onboarding</h3><p>CLI & Web UI methods, token generation, user creation</p><span class="badge">CLI + WebUI</span></div>
+        <div class="doc-card"><div class="doc-icon"><i class="fas fa-lock"></i></div><h3>02. Password Delivery</h3><p>6 secure methods, self-enrollment, password manager</p><span class="badge">Security First</span></div>
+        <div class="doc-card"><div class="doc-icon"><i class="fas fa-stethoscope"></i></div><h3>03. Troubleshooting</h3><p>Complete flowchart, error codes, solutions</p><span class="badge">Real-World</span></div>
+        <div class="doc-card"><div class="doc-icon"><i class="fas fa-fire"></i></div><h3>04. Firewall Timeout</h3><p>7 layers of firewall analysis, ISP fixes</p><span class="badge">Deep Dive</span></div>
+        <div class="doc-card"><div class="doc-icon"><i class="fas fa-robot"></i></div><h3>05. Automation Scripts</h3><p>PowerShell & Bash scripts for bulk operations</p><span class="badge">Automation</span></div>
+        <div class="doc-card"><div class="doc-icon"><i class="fas fa-question-circle"></i></div><h3>06. FAQ & Known Issues</h3><p>Common problems and proven solutions</p><span class="badge">Quick Reference</span></div>
+    </div>
+
+    <h2><i class="fas fa-terminal"></i> Quick Commands</h2>
+    <pre><code># Onboard new user
+./scripts/onboard-user.ps1 john.doe john.doe@company.com
+
+# Run health check
+./scripts/check-vpn-health.ps1
+
+# Troubleshoot connection
+./scripts/troubleshoot-vpn.ps1</code></pre>
+
+    <div class="footer">
+        <i class="fab fa-gitlab"></i> GitLab Repository · IT Infrastructure Team · Version 2.0
+    </div>
+</div>
+</body>
+</html>
